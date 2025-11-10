@@ -1,0 +1,11 @@
+keys:
+  - &my-local-key <pub age key>
+  - &ec2-host-key <pub age key>
+
+# Rules for creating new secrets
+creation_rules:
+  - path_regex: .*.yaml
+    key_groups:
+      - age:
+          - *my-local-key
+          - *ec2-host-key
